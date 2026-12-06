@@ -1,4 +1,3 @@
-import { PUBLIC_PAGE } from '@/config/public-page.config';
 import { authService } from '@/services/auth.services';
 import type { TAuthFormData } from '@/types/auth.types';
 import { useMutation } from '@tanstack/react-query';

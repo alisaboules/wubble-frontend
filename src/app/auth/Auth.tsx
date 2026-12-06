@@ -16,9 +16,7 @@ import { useForm } from 'react-hook-form';
 export function Auth() {
   const searchParams = useSearchParams();
   const router = useRouter();
-
   const { resolvedTheme } = useTheme();
-
   const isDark = resolvedTheme === 'dark';
   const isLogin = searchParams.get('mode') === 'login';
 
@@ -28,7 +26,6 @@ export function Auth() {
   const {
     register,
     handleSubmit,
-    getValues,
     reset,
     setError,
     clearErrors,
@@ -67,7 +64,7 @@ export function Auth() {
   }, []);
   return (
     <div className="w-screen min-h-dvh flex justify-center items-center overflow-x-hidden ">
-      <div className="w-full md:w-1/2 lg:w-1/4 px-13.75 py-8.25 shadow-[0px_0px_50px_0px_#00000040] rounded-3xl bg-background flex-column justify-center">
+      <div className="w-full md:w-1/2 lg:w-1/4 md:px-13.75 py-8.25 px-10 shadow-[0px_0px_50px_0px_#00000040] rounded-3xl bg-background flex-column justify-center">
         <Heading className="justify-center">{isLogin ? 'Вход' : 'Регистрация'}</Heading>
 
         {isLoading ? (

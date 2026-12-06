@@ -5,11 +5,6 @@ import { clearAuthData } from '@/store/auth.slice';
 import { axiosClassic, instance } from '@/api/axios';
 import { AxiosResponse } from 'axios';
 
-// interface TAuthResponse {
-//   user: TUser,
-//   accessToken: string
-// }
-
 class AuthService {
   private _AUTH = '/api/auth';
   private refreshPromise: Promise<AxiosResponse<void>> | null = null;
