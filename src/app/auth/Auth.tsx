@@ -46,8 +46,8 @@ export function Auth() {
 
   return (
     <div className="w-screen min-h-dvh flex justify-center items-center overflow-x-hidden ">
-      <div className="w-full md:w-1/2 lg:w-1/4 md:px-13.75 py-8.25 px-10 shadow-[0px_0px_50px_0px_#00000040] rounded-3xl bg-background flex-column justify-center">
-        <Heading className="justify-center">{isLogin ? 'Вход' : 'Регистрация'}</Heading>
+      <div className="w-full md:w-1/2 lg:w-1/4 md:px-10 py-8.25 px-10 shadow-[0px_0px_50px_0px_#00000040] rounded-3xl bg-background flex-column justify-center">
+        <Heading className="text-center">{isLogin ? 'Вход' : 'Регистрация'}</Heading>
 
         {isLoading ? (
           <SkeletonLoader count={4} className={'h-10'} />
