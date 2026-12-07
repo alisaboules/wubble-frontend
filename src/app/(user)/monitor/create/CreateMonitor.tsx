@@ -43,7 +43,7 @@ export function CreateMonitor() {
           placeholder="Введите название монитора"
           registration={register('name', {
             validate: (v) => v.trim().length > 0 || 'Введите название.',
-            maxLength: { value: 100, message: 'Максимум 100 символов.' },
+            maxLength: { value: 20, message: 'Максимум 20 символов.' },
           })}
           error={errors.name?.message}
         />
@@ -51,7 +51,12 @@ export function CreateMonitor() {
         <Textarea
           label="Описание"
           placeholder="Введите описание монитора"
-          registration={register('description')}
+          registration={register('description', {
+            maxLength: {
+              value: 150,
+              message: 'Максимум 150 символов.',
+            },
+          })}
           error={errors.description?.message}
         />
 

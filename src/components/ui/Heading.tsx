@@ -10,21 +10,16 @@ interface Props {
   className?: string;
 }
 
-export function Heading({
-  children,
-  isH1 = false,
-  isPageHeading = false,
-  className,
-}: Props) {
+export function Heading({ children, isH1 = false, isPageHeading = false, className }: Props) {
+  const text = cn('w-full'); 
   return (
-    <div className={cn('flex items-center gap-2 mb-6', className)}>
-      {/* {IconMe && <IconMe className="text-primary" />} */}
+    <div className={cn('mb-6 flex items-center gap-2', className)}>
       {isH1 ? (
-        <h1 className="font-semibold text-lg">{children}</h1>
+        <h1 className={cn(text, 'text-2xl font-semibold')}>{children}</h1>
       ) : isPageHeading ? (
-        <h1 className="font-bold text-4xl">{children}</h1>
+        <h1 className={cn(text, 'text-4xl font-bold')}>{children}</h1>
       ) : (
-        <h2 className="font-semibold text-xl">{children}</h2>
+        <h2 className={cn(text, 'text-xl font-semibold')}>{children}</h2>
       )}
     </div>
   );

@@ -15,14 +15,21 @@ import { useForm } from 'react-hook-form';
 
 export function Auth() {
   const searchParams = useSearchParams();
+  const isLogin = searchParams.get('mode') === 'login';
   const router = useRouter();
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
-  const isLogin = searchParams.get('mode') === 'login';
+  const [mounted, setMounted] = useState(false);
 
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMounted(true);
+  }, []);
+  
   const setAuthMode = (login: boolean) => {
     router.replace(`/auth?mode=${login ? 'login' : 'register'}`);
   };
+
   const {
     register,
     handleSubmit,
@@ -35,33 +42,8 @@ export function Auth() {
   });
   const type = isLogin ? 'login' : 'register';
   const { onSubmit, recaptchaRef, isLoading } = useAuthForm(type, reset, setError);
-  const [isCaptchaLoaded, setIsCaptchaLoaded] = useState(false);
-  // useEffect(() => {
-  //   const checkCaptcha = () => {
-  //     const iframe = document.querySelector('.recaptcha iframe');
+  const [, setIsCaptchaLoaded] = useState(false);
 
-  //     if (iframe) {
-  //       setIsCaptchaLoaded(true);
-  //     }
-  //   };
-
-  //   checkCaptcha();
-
-  //   const observer = new MutationObserver(checkCaptcha);
-
-  //   observer.observe(document.body, {
-  //     childList: true,
-  //     subtree: true,
-  //   });
-
-  //   return () => observer.disconnect();
-  // }, []);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true);
-  }, []);
   return (
     <div className="w-screen min-h-dvh flex justify-center items-center overflow-x-hidden ">
       <div className="w-full md:w-1/2 lg:w-1/4 md:px-13.75 py-8.25 px-10 shadow-[0px_0px_50px_0px_#00000040] rounded-3xl bg-background flex-column justify-center">
@@ -103,7 +85,7 @@ export function Auth() {
                   value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
                   message: 'Введите корректный адрес почты.',
                 },
-                onChange: () => clearErrors('email')
+                onChange: () => clearErrors('email'),
               })}
               error={errors.email?.message}
               placeholder="Введите почту"
@@ -127,7 +109,7 @@ export function Auth() {
 
               {mounted && (
                 <ReCAPTCHA
-                  key={isDark ? 'light' : 'dark'}
+                  key={isDark ? 'dark' : 'light'}
                   ref={recaptchaRef}
                   size="normal"
                   theme={isDark ? 'light' : 'light'}

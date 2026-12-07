@@ -6,7 +6,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 interface Props extends ButtonHTMLAttributes<HTMLButtonElement> {
   isLoading?: boolean;
   children: ReactNode;
-  variant: 'primary' | 'secondary' | 'tertiary';
+  variant: 'primary' | 'secondary' | 'tertiary' | 'quaternary';
   className?: string;
   href?: string;
 }
@@ -16,6 +16,7 @@ export function Button({ children, isLoading, variant = 'primary', className, hr
     variant === 'primary' && ['bg-gpurple text-white', 'hover:bg-[#8380F5]'],
     variant === 'secondary' && ['bg-background text-gpurple'],
     variant === 'tertiary' && ['bg-background text-gpurple', 'hover:bg-gpurple/10'],
+    variant === 'quaternary' && ['bg-[#fff] text-gpurple border border-2 border-gpurple hover:bg-background/80'],
   );
   if (href) {
     return (

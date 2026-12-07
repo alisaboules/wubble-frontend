@@ -65,7 +65,7 @@ export function CreateCheck({ monitorId }: { monitorId: string }) {
               placeholder="Введите название проверки"
               registration={register('name', {
                 validate: (v) => v.trim().length > 0 || 'Введите название.',
-                maxLength: { value: 100, message: 'Максимум 100 символов.' },
+                maxLength: { value: 25, message: 'Максимум 25 символов.' },
               })}
               error={errors.name?.message}
             />
