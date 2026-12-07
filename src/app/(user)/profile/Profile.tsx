@@ -45,7 +45,7 @@ export function Profile() {
   const startEditing = () => {
     if (!user) return;
     reset({
-      name: user.username ?? '',
+      name: user.displayName ?? user.username ?? '',
       email: user.email,
     });
     clearMessages();
@@ -90,7 +90,7 @@ export function Profile() {
       <div className="flex justify-between items-start">
         <Heading className="md:mb-5 mb-7 text-foreground">Мой профиль</Heading>
         <button type="button" className="mb-7 mt-1" onClick={handleLogout}>
-          <LogOut size={20} className="hover:text-red-700 text-gpurple hover:rotate-15 transform transition-all" />
+          <LogOut size={25} className="hover:text-red-700 text-gpurple hover:rotate-15 transform transition-all" />
         </button>
       </div>
       <div className="flex justify-center">
