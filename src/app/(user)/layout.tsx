@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { cookies } from 'next/headers';
 import { Tab, TabProvider } from '@/components/layout/navigation/TabContext';
 import { Logo } from '@/components/layout/content/Logo';
-import { NavigationMenuMobileWrapper } from '@/components/layout/navigation/NavigationMenuMobileWrapper';
+import { NavigationMenuMobile } from '@/components/layout/navigation/NavigationMenuMobile';
 
 export const instant = false;
 
@@ -23,8 +23,12 @@ export default async function UserLayout({ children }: { children: React.ReactNo
       <div className="flex justify-center mt-10 md:hidden">
         <Logo />
       </div>
-      {children}
-      <NavigationMenuMobileWrapper />
+      <main className="flex-1">
+        {children}
+      </main>
+       <footer className="flex justify-center px-4 pb-4 pt-6">
+        <NavigationMenuMobile />
+      </footer>
     </TabProvider>
   );
 }

@@ -1,5 +1,7 @@
 export interface TUser {
   id?: string;
-  name?: string;
-  email: string
+  username?: string;
+  email: string;
+  emailConfirmed: boolean;
+  displayName?: string | null;
 }

@@ -48,9 +48,7 @@ class AuthService {
 
   async logout() {
     const response = await axiosClassic.post<void>(`${this._AUTH}/logout`);
-
     this.removeFromStorage();
-
     return response;
   }
 

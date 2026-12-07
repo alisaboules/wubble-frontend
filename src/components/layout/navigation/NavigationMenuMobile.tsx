@@ -26,7 +26,7 @@ export function NavigationMenuMobile() {
   };
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-50 flex -translate-x-1/2 items-center gap-5 rounded-3xl bg-background px-12 py-5 text-border shadow-[0_0_50px_0_#00000040] md:hidden">
+    <div className="flex items-center gap-5 rounded-3xl bg-background px-12 py-5 text-border shadow-[0_0_50px_0_#00000040] md:hidden">
       <button onClick={() => navigate('monitors')}>
         <Monitors className={cn(currentTab === 'monitors' && 'text-foreground')} />
       </button>

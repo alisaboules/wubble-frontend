@@ -79,7 +79,7 @@ export function IncidentDetails({ monitorId, checkId, incidentId }: Props) {
   ];
 
   return (
-    <div className="mx-auto mt-6 mb-20 w-full max-w-7xl rounded-3xl bg-background px-3 py-7.5 text-foreground shadow-[0_0_50px_0_#00000040] md:mt-10 md:px-11">
+    <div className="mx-auto mb-10 mt-6 md:mb-20 w-full max-w-7xl rounded-3xl bg-background px-3 pt-7.5 pb-4 text-foreground shadow-[0_0_50px_0_#00000040] md:mt-10 md:px-11">
       <button
         type="button"
         onClick={() => router.back()}

@@ -6,6 +6,7 @@ import { ResponseChart } from '@/components/layout/content/ResponseChart';
 import { Button } from '@/components/ui/button/Button';
 import { Heading } from '@/components/ui/Heading';
 import { Loader } from '@/components/ui/Loading';
+import { notify } from '@/components/ui/toast/notify';
 import { PERIODS, RESULT } from '@/constants/monitor.constants';
 import { useCheckDetails } from '@/hooks/useCheckDetails';
 import { checkService } from '@/services/check.services';
@@ -24,7 +25,6 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [busy, setBusy] = useState(false);
-  const [actionError, setActionError] = useState<string | null>(null);
   const { data, error, reload } = useCheckDetails(monitorId, checkId, period);
 
   if (!data) return error ? <p className="p-10 text-center text-red-500">{error}</p> : <Loader />;
@@ -32,14 +32,14 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
   const { monitor, check, last, results, truncated, incidents } = data;
   const canEdit = monitor.role !== 'Viewer';
 
-  const act = async (action: () => Promise<void>) => {
+  const act = async (action: () => Promise<void>, successMessage?: string) => {
     setBusy(true);
-    setActionError(null);
     try {
       await action();
+      if (successMessage) notify.info(successMessage);
       reload();
     } catch (e) {
-      setActionError(errorCatch(e));
+      notify.error(errorCatch(e));
     } finally {
       setBusy(false);
     }
@@ -48,9 +48,9 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
   const apply = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (new Date(from) >= new Date(to)) {
-      return setActionError('Начало периода должно быть раньше конца.');
+      return notify.error('Начало периода должно быть раньше конца.');
     }
-    setActionError(null);
+    setPeriod({ from: new Date(from).toISOString(), to: new Date(to).toISOString() });
     setPeriod({
       from: new Date(from).toISOString(),
       to: new Date(to).toISOString(),
@@ -61,7 +61,9 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
     <div className="mx-auto mt-6 mb-7 w-full max-w-7xl rounded-3xl bg-background px-3 py-7.5 text-foreground shadow-[0_0_50px_0_#00000040] md:mt-10 md:mb-20 md:px-11">
       <div className="flex items-start justify-between gap-4 px-5 md:px-0">
         <div className="min-w-0">
-          <button type="button" onClick={() => router.back()}
+          <button
+            type="button"
+            onClick={() => router.back()}
             className="mb-2 flex items-center gap-1 text-foreground/50 md:hidden">
             <Capa />
             <span aria-hidden>{monitor.name}</span>
@@ -104,26 +106,32 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
         )}
       </div>
 
-      {(actionError || error) && (
-        <p className="mt-3 px-5 text-sm text-red-500 md:px-0">{actionError || error}</p>
-      )}
+      {error && <p className="mt-3 px-5 text-sm text-red-500 md:px-0">{error}</p>}
 
       <div className="mt-6 grid grid-cols-1 gap-8 md:gap-10 lg:grid-cols-[2fr_1fr]">
         <div className="min-w-0">
           <div className="rounded-3xl bg-background p-4 shadow-[0_0_15px_0_#00000030] md:p-5">
             <div className="mb-4 flex flex-wrap justify-center gap-3 md:justify-start">
               {PERIODS.map((p) => (
-                <button key={p.hours} type="button"
+                <button
+                  key={p.hours}
+                  type="button"
                   onClick={() => {
                     setCustom(false);
                     setPeriod({ hours: p.hours });
                   }}
                   className={`cursor-pointer rounded-xl px-3 py-1 text-sm shadow-[0_0_8px_0_#00000030] md:px-4 md:text-base ${
-                    !custom && 'hours' in period && period.hours === p.hours ? 'bg-[#5b57ee] text-white' : '' }`}>
+                    !custom && 'hours' in period && period.hours === p.hours
+                      ? 'bg-[#5b57ee] text-white'
+                      : ''
+                  }`}>
                   {p.label}
                 </button>
               ))}
-              <button type="button" onClick={() => setCustom(!custom)}  className={`cursor-pointer rounded-xl px-3 py-1 text-sm shadow-[0_0_8px_0_#00000030] transition-colors md:px-4 md:text-base ${custom ? 'bg-[#5b57ee] text-white' : ''}`}>
+              <button
+                type="button"
+                onClick={() => setCustom(!custom)}
+                className={`cursor-pointer rounded-xl px-3 py-1 text-sm shadow-[0_0_8px_0_#00000030] transition-colors md:px-4 md:text-base ${custom ? 'bg-[#5b57ee] text-white' : ''}`}>
                 Свой период
               </button>
             </div>
@@ -172,11 +180,16 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
           {canEdit && (
             <div className="mx-auto mt-5 grid w-fit gap-3 md:mx-0 md:flex md:w-auto md:flex-wrap md:gap-5">
               <Button variant="primary" disabled={busy}
-                onClick={() => act(() => checkService.run(monitorId, checkId))}>
+                onClick={() => act(() => checkService.run(monitorId, checkId), 'Проверка запущена') }>
                 Запустить вручную
               </Button>
-              <Button variant="primary" disabled={busy}
-                onClick={() => act(() => checkService.setState(monitorId, checkId, !check.isEnabled)) }>
+              <Button
+                variant="primary"
+                disabled={busy}
+                onClick={() => act(() => checkService.setState(monitorId, checkId, !check.isEnabled),
+                    check.isEnabled ? 'Проверка приостановлена' : 'Проверка возобновлена',
+                  )
+                }>
                 {check.isEnabled ? 'Приостановить' : 'Возобновить'}
               </Button>
             </div>
@@ -188,12 +201,16 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
           {incidents.length === 0 && <p className="px-5 md:px-0">Открытых инцидентов нет.</p>}
           <div className="space-y-4">
             {incidents.map((i) => (
-              <div key={i.id} className="rounded-3xl bg-background p-5 shadow-[0_0_15px_0_#00000030]">
+              <div
+                key={i.id}
+                className="rounded-3xl bg-background p-5 shadow-[0_0_15px_0_#00000030]">
                 <p className="font-medium">{check.name}</p>
                 <p>Обнаружен в {formatTime(i.openedAt)}</p>
                 <p>{formatReason(i.reason)}</p>
                 <div className="mt-3">
-                  <Button variant="primary" onClick={() => router.push(`/monitors/${monitorId}/checks/${checkId}/incidents/${i.id}`) }>
+                  <Button variant="primary"
+                    onClick={() => router.push(`/monitors/${monitorId}/checks/${checkId}/incidents/${i.id}`)
+                    }>
                     Подробнее
                   </Button>
                 </div>
@@ -209,12 +226,14 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
           <thead className="align-top [&_th]:pr-2 [&_th]:font-normal [&_th]:leading-tight [&_th]:whitespace-nowrap">
             <tr className="bg-[linear-gradient(to_right,var(--color-border)_50%,transparent_50%)] bg-size-[12px_1px] bg-bottom bg-repeat-x">
               <th className="py-3 md:py-4">
-                Время<br className="md:hidden" /> проверки
+                Время
+                <br className="md:hidden" /> проверки
               </th>
               <th className="py-3 md:py-4">Результат</th>
               <th className="py-3 md:py-4">Код</th>
               <th className="py-3 pr-0 md:py-4">
-                Время<br className="md:hidden" /> ответа
+                Время
+                <br className="md:hidden" /> ответа
               </th>
             </tr>
           </thead>

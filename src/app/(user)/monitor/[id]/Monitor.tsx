@@ -28,10 +28,10 @@ export function Monitor({ monitorId }: { monitorId: string }) {
           <Button variant="primary">Общий доступ</Button>
         </div>
       </div>
-      <p className="md:mt-5 my-0 wrap-break-word text-sm md:text-base">
+      <p className="md:mt-5 my-0 md:max-w-1/3 wrap-break-word text-sm md:text-base">
         {monitor.description || 'Без описания'}
       </p>
-      <div className="flex flex-wrap md:gap-7 gap-x-3 gap-y-1 text-sm md:text-base">
+      <div className="flex mt-1 flex-wrap md:gap-7 gap-x-3 gap-y-1 text-sm md:text-base">
         <span>Проверок: {monitor.totalChecks}</span>
         <span>На паузе: {monitor.paused}</span>
         <span>Инцидентов: {incidentCount}</span>
@@ -58,7 +58,6 @@ export function Monitor({ monitorId }: { monitorId: string }) {
 
                     <span className='truncate leading-none'>{check.isEnabled ? 'Включена' : 'На паузе'}</span>
 
-                    {/* <div className="flex flex-col items-start rounded-2xl md:rounded-3xl bg-background shadow-[0_0_15px_0_#00000030] transition-shadow hover:shadow-[0_0_20px_0_#00000040] px-4 py-3 md:px-5"> */}
                     <div className="flex flex-col items-start md:items-center gap-0 justify-center">
                       {check.isEnabled ? (
                         <div className="flex md:gap-2 gap-0.5 items-center">

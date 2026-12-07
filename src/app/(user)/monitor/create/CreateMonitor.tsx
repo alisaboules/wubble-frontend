@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button/Button';
 import { Field } from '@/components/ui/field/Field';
 import { Heading } from '@/components/ui/Heading';
 import { Textarea } from '@/components/ui/textarea/Textarea';
+import { notify } from '@/components/ui/toast/notify';
 import { monitorService } from '@/services/monitor.services';
 import { MonitorFormData } from '@/types/monitors.types';
 import { useRouter } from 'next/navigation';
@@ -25,8 +26,10 @@ export function CreateMonitor() {
         description: description.trim() || null,
         emailNotificationsEnabled: false,
       });
+      notify.success('Монитор создан');
       router.back();
     } catch (e) {
+      notify.error('Не удалось создать монитор. Попробуйте позже');
       setError('root', { message: errorCatch(e) });
     }
   };

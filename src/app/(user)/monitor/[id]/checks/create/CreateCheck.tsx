@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button/Button';
 import { Field } from '@/components/ui/field/Field';
 import { SelectField } from '@/components/ui/field/SelectField';
 import { Heading } from '@/components/ui/Heading';
+import { notify } from '@/components/ui/toast/notify';
 import { INTERVALS, THRESHOLDS, TIMEOUTS } from '@/constants/monitor.constants';
 import { checkService } from '@/services/check.services';
 import { CheckFormData } from '@/types/check';
@@ -43,14 +44,16 @@ export function CreateCheck({ monitorId }: { monitorId: string }) {
         bodyContains: null,
         isEnabled: true,
       });
+      notify.success('Проверка создана');
       router.back();
     } catch (e) {
+      notify.error('Не удалось создать проверку. Попробуйте позже')
       setError('root', { message: errorCatch(e) });
     }
   };
 
   return (
-    <div className="w-full mb-20 mt-10 md:mt-20 md:min-h-0 mx-auto max-w-7xl rounded-3xl md:max-h-120 min-h-screen bg-background px-8 py-6 shadow-[0_0_50px_0_#00000040]">
+    <div className="w-full md:mb-20 mt-10 md:mt-20 md:min-h-0 mx-auto max-w-7xl rounded-3xl md:max-h-120 min-h-screen bg-background px-8 py-6 shadow-[0_0_50px_0_#00000040]">
       <div className="flex flex-col items-center gap-2 text-center mb-8">
         <Heading className="justify-center text-foreground mb-2">Создание проверки</Heading>
         <span className="text-border">Настройте параметры проверки для вашего монитора</span>

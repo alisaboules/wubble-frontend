@@ -19,13 +19,7 @@ export function useAuthForm(type: 'login' | 'register', reset: UseFormReset<TAut
 
   const { mutateAsync, isPending: isAuthPending } = useMutation({
     mutationKey: [type],
-    mutationFn: async ({
-      data,
-      recaptchaToken,
-    }: {
-      data: TAuthFormData;
-      recaptchaToken: string;
-    }) => {
+    mutationFn: async ({ data, recaptchaToken }: { data: TAuthFormData; recaptchaToken: string }) => {
       await authService.main(type, data, recaptchaToken);
       if (type === 'login') {
         const { data: user } = await authService.getMe();
@@ -38,22 +32,23 @@ export function useAuthForm(type: 'login' | 'register', reset: UseFormReset<TAut
   const onSubmit: SubmitHandler<TAuthFormData> = ({ username, email, password }) => {
     const token = recaptchaRef.current?.getValue();
     if (!token) {
-      toast.error('Pass the captcha!', {
-        id: 'recaptcha',
-      });
+      toast.error('Pass the captcha!', { id: 'recaptcha' });
       return;
     }
 
     toast.promise(mutateAsync({ data: { email, password, username }, recaptchaToken: token }), {
-      loading: 'Loading...',
+      loading: type === 'login' ? 'Входим...' : 'Создаём аккаунт...',
       success: () => {
         startTransition(() => {
           reset();
-          router.refresh();
-          router.push(USER_PAGE.HOME);
+          if (type === 'login') {
+            router.refresh();
+            router.push(USER_PAGE.HOME);
+          } else {
+            router.replace('/auth?mode=login');
+          }
         });
-        return 'Success login!';
-      },
+        return type === 'login' ? 'Вы успешно вошли в систему' : 'Аккаунт успешно создан' },
       error: (e) => {
         if (axios.isAxiosError(e)) {
           if (e.response?.status === 409) {
@@ -61,7 +56,7 @@ export function useAuthForm(type: 'login' | 'register', reset: UseFormReset<TAut
               type: 'server',
               message: 'Пользователь с такой почтой уже существует.',
             });
-            return ' ';
+            return 'Пользователь с такой почтой уже существует.';
           }
           if (e.response?.data?.code === 'invalid_recaptcha') {
             recaptchaRef.current?.reset();
@@ -77,9 +72,5 @@ export function useAuthForm(type: 'login' | 'register', reset: UseFormReset<TAut
 
   const isLoading = isPending || isAuthPending;
 
-  return {
-    onSubmit,
-    recaptchaRef,
-    isLoading,
-  };
+  return { onSubmit, recaptchaRef, isLoading };
 }

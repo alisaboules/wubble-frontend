@@ -2,7 +2,7 @@
 
 import { MyMonitors } from '@/components/layout/content/MyMonitors';
 import { Events } from '@/components/layout/content/Events';
-import { Profile } from '@/components/layout/content/Profile';
+import { Profile } from '@/app/(user)/profile/Profile';
 import { useTab } from '@/components/layout/navigation/TabContext';
 
 export default function Dashboard() {

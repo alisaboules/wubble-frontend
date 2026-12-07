@@ -3,6 +3,7 @@ import { Roboto, Noto_Sans, ADLaM_Display } from 'next/font/google';
 import "./globals.css";
 import { Providers } from "@/providers/Providers";
 import { SITE_URL } from "@/constants/api.constants";
+import { AppToaster } from "@/components/ui/toast/AppToaster";
 
 const geistRoboto = Roboto({
   variable: '--font-roboto-sans',
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Providers>
           {children}
         </Providers>
+        <AppToaster />
       </body>
     </html>
   );

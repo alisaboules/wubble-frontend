@@ -5,9 +5,9 @@ import { authService } from '@/services/auth.services';
 
 const options: CreateAxiosDefaults = {
   baseURL: API_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
+  // headers: {
+  //   'Content-Type': 'application/json',
+  // },
   withCredentials: true,
 };
 
@@ -21,8 +21,7 @@ type RetryConfig = InternalAxiosRequestConfig & {
 
 instance.interceptors.request.use((config) => {
   const accessToken =
-    typeof document !== 'undefined'
-      ? document.cookie
+    typeof document !== 'undefined' ? document.cookie
           .split('; ')
           .find((cookie) => cookie.startsWith('wubble_access='))
           ?.split('=')[1]
@@ -50,13 +49,11 @@ instance.interceptors.response.use(
     originRequest._isRetry = true;
     try {
       await authService.getNewTokens();
-
       return instance.request(originRequest);
     } catch (refreshError) {
       if (axios.isAxiosError(refreshError) && refreshError.response?.status === 401) {
         authService.removeFromStorage();
       }
-
       throw refreshError;
     }
   },

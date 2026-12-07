@@ -8,7 +8,7 @@ import Link from 'next/link';
 export function MyMonitors() {
   const { loading, error, monitors } = useMonitors();
   return (
-    <div className="w-full rounded-3xl bg-background px-12.5 py-7.5 shadow-[0_0_50px_0_#00000040] md:mb-15 mb-7 md:mt-0">
+    <div className="w-full rounded-3xl bg-background px-12.5 py-7.5 shadow-[0_0_50px_0_#00000040] md:mb-15 md:mt-0">
       <Heading className="md:mb-5 mb-7 text-foreground">Мои мониторы</Heading>
 
       <div className="flex flex-wrap gap-6 cursor-pointer items-center flex-col md:flex-row">
