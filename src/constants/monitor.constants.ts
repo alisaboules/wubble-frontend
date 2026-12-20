@@ -1,3 +1,5 @@
+import { MonitorFormData } from "@/types/monitors.types";
+
 export const RESULT = {
   Up: 'Успешно',
   Down: 'Неуспешно',
@@ -46,4 +48,9 @@ export const MONITOR_DESCRIPTION_RULES = {
     value: MONITOR_DESCRIPTION_MAX,
     message: `Максимум ${MONITOR_DESCRIPTION_MAX} символов.`,
   },
+};
+
+export const MONITOR_DEFAULT_VALUES: MonitorFormData = {
+  name: '',
+  description: '',
 };

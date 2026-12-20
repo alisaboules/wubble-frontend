@@ -6,7 +6,9 @@ interface PageProps {
     id: string;
   }>;
 }
+
 export const instant = false;
+
 export default async function CreateCheckPage({ params }: PageProps) {
   const { id } = await params;
 

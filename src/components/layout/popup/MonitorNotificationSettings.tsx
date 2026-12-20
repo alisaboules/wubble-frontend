@@ -1,4 +1,5 @@
 import { Checkbox } from '@/components/ui/button/Checkbox';
+import { Radio } from '@/components/ui/button/Radio';
 import { NotificationSettings } from '@/types/notification.types';
 import { cn } from '@/utils/cn';
 import { Mail } from 'lucide-react';
@@ -105,23 +106,19 @@ export function MonitorNotificationSettings({
 
           <div className="flex flex-col gap-2">
             <label className="flex cursor-pointer items-center gap-2">
-              <input
-                type="radio"
+              <Radio
                 name="checkScope"
                 checked={value.checkScope === 'all'}
                 onChange={() => update({ checkScope: 'all' })}
-                className="size-4 accent-gpurple"
               />
               <span className="text-sm">Все проверки</span>
             </label>
 
             <label className="flex cursor-pointer items-center gap-2">
-              <input
-                type="radio"
+              <Radio
                 name="checkScope"
                 checked={value.checkScope === 'selected'}
                 onChange={() => update({ checkScope: 'selected' })}
-                className="size-4 accent-gpurple"
               />
               <span className="text-sm">Выбранные проверки</span>
             </label>

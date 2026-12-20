@@ -1,21 +1,46 @@
 import { authService } from '@/services/auth.services';
 import type { TAuthFormData } from '@/types/auth.types';
 import { useMutation } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
-import { useRef, useTransition } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { SubmitEventHandler, useRef, useTransition } from 'react';
 import reCAPTCHA from 'react-google-recaptcha';
-import type { SubmitHandler, UseFormReset, UseFormSetError } from 'react-hook-form';
+import { useForm, type SubmitHandler } from 'react-hook-form';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 import { setAuthData } from '@/store/auth.slice';
 import { useAppDispatch } from '@/store';
 import { USER_PAGE } from '@/config/user-page.config';
 
-export function useAuthForm(type: 'login' | 'register', reset: UseFormReset<TAuthFormData>, setError: UseFormSetError<TAuthFormData>) {
+export function useAuthForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const isLogin = searchParams.get('mode') === 'login';
+  const type = isLogin ? 'login' : 'register';
   const dispatch = useAppDispatch();
   const [isPending, startTransition] = useTransition();
   const recaptchaRef = useRef<reCAPTCHA>(null);
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setError,
+    clearErrors,
+    formState: { errors },
+  } = useForm<TAuthFormData>({
+    mode: 'onChange',
+    shouldUnregister: true,
+  });
+
+  const handleAuth: SubmitEventHandler<HTMLFormElement> = (event) => {
+  return handleSubmit(onSubmit)(event);
+};
+
+  const toggleAuthMode = () => {
+    clearErrors();
+    recaptchaRef.current?.reset();
+    router.replace(isLogin ? USER_PAGE.REGISTER : USER_PAGE.LOGIN);
+  };
 
   const { mutateAsync, isPending: isAuthPending } = useMutation({
     mutationKey: [type],
@@ -32,7 +57,7 @@ export function useAuthForm(type: 'login' | 'register', reset: UseFormReset<TAut
   const onSubmit: SubmitHandler<TAuthFormData> = ({ username, email, password }) => {
     const token = recaptchaRef.current?.getValue();
     if (!token) {
-      toast.error('Pass the captcha!', { id: 'recaptcha' });
+      toast.error('Пройдите проверку recaptcha!', { id: 'recaptcha' });
       return;
     }
 
@@ -45,10 +70,11 @@ export function useAuthForm(type: 'login' | 'register', reset: UseFormReset<TAut
             router.refresh();
             router.push(USER_PAGE.HOME);
           } else {
-            router.replace('/auth?mode=login');
+            router.replace(USER_PAGE.LOGIN);
           }
         });
-        return type === 'login' ? 'Вы успешно вошли в систему' : 'Аккаунт успешно создан' },
+        return isLogin ? 'Вы успешно вошли в систему' : 'Аккаунт успешно создан'
+      },
       error: (e) => {
         if (axios.isAxiosError(e)) {
           if (e.response?.status === 409) {
@@ -72,5 +98,14 @@ export function useAuthForm(type: 'login' | 'register', reset: UseFormReset<TAut
 
   const isLoading = isPending || isAuthPending;
 
-  return { onSubmit, recaptchaRef, isLoading };
+  return {
+    isLogin,
+    register,
+    errors,
+    clearErrors,
+    recaptchaRef,
+    isLoading,
+    toggleAuthMode,
+    handleAuth,
+  };
 }

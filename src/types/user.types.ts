@@ -5,3 +5,8 @@ export interface TUser {
   emailConfirmed: boolean;
   displayName?: string | null;
 }
+
+export interface ProfileForm {
+  name: string;
+  email: string;
+}

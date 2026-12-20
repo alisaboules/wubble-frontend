@@ -1,3 +1,5 @@
+import { CheckFormData } from "@/types/check";
+
 export const CHECK_NAME_MAX = 25;
 export const CHECK_URL_MAX = 2048;
 
@@ -35,4 +37,14 @@ export const CHECK_STATUS_CODE_RULES = {
   },
   validate: (value: number) =>
     Number.isInteger(value) || 'Введите целое число.',
+};
+
+export const CHECK_DEFAULT_VALUES: CheckFormData = {
+  name: '',
+  url: '',
+  intervalSeconds: 300,
+  timeoutSeconds: 10,
+  expectedStatusCode: 200,
+  failureThreshold: 3,
+  recoveryThreshold: 1,
 };

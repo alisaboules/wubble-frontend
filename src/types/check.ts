@@ -1,3 +1,5 @@
+import { useCheckDetails } from "@/hooks/useCheckDetails";
+
 export type CheckFormData = {
   name: string;
   url: string;
@@ -33,3 +35,5 @@ export type CheckResult = {
 };
 
 export type Period = { hours: number } | { from: string; to: string };
+
+export type CheckDetailsData = NonNullable<ReturnType<typeof useCheckDetails>['data']>;

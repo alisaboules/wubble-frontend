@@ -186,3 +186,7 @@ textarea::-webkit-scrollbar-track {
 textarea::-webkit-scrollbar-thumb {
   border-radius: 999px;
 }
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}

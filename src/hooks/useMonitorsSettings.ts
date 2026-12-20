@@ -38,7 +38,6 @@ export function useMonitorSettings(monitor: Monitor | undefined, refetch: () => 
     description: monitor.description,
     emailNotificationsEnabled: settings.enabled,
   });
-
   notify.success('Настройки уведомлений сохранены');
   refetch();
 };

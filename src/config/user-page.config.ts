@@ -1,4 +1,7 @@
 class UserPage {
+  AUTH = '/auth';
+  LOGIN = `${this.AUTH}?mode=login`;
+  REGISTER = `${this.AUTH}?mode=register`;
   HOME = '/dashboard';
   PROFILE = '/profile';
   DASHBOARD = '/dashboard';

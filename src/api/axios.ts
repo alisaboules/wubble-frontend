@@ -5,9 +5,6 @@ import { authService } from '@/services/auth.services';
 
 const options: CreateAxiosDefaults = {
   baseURL: API_URL,
-  // headers: {
-  //   'Content-Type': 'application/json',
-  // },
   withCredentials: true,
 };
 

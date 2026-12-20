@@ -9,12 +9,7 @@ import PreviewLight from '@/assets/previewLight.svg';
 import PreviewDark from '@/assets/previewDark.svg';
 import { Button } from '@/components/ui/button/Button';
 import { PUBLIC_PAGE } from '@/config/public-page.config';
-
-const STEPS = [
-  { title: 'Создайте монитор', text: 'Добавьте URL и настройте проверки' },
-  { title: 'Добавьте HTTP-проверку', text: 'Укажите параметры и интервал' },
-  { title: 'Просматривайте результаты', text: 'Следите за статусом и получайте уведомления' },
-];
+import { STEPS } from '@/constants/auth.constants';
 
 export default function MainPage() {
   const { resolvedTheme } = useTheme();

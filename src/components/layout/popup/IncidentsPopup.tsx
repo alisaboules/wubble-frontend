@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { cn } from '@/utils/cn';
 import { Incident } from '@/types/incident.types';
 import { IncidentCard } from '../content/IncidentCard';
@@ -26,21 +26,6 @@ const tabs = [
 
 export function IncidentsPopup({ monitorId, incidents, checks, onClose }: IncidentsPopupProps) {
   const [activeTab, setActiveTab] = useState<Tab>('open');
-
-  useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [onClose]);
 
   const filteredIncidents = incidents.filter((incident) => {
     switch (activeTab) {

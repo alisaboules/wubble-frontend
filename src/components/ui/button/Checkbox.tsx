@@ -15,7 +15,7 @@ export function Checkbox({ className, ...props }: CheckboxProps) {
           disabled:cursor-not-allowed disabled:opacity-50"
       />
 
-      <Check aria-hidden="true" className="pointer-events-none absolute size-3 text-white opacity-0 transition-opacity peer-checked:opacity-100" strokeWidth={2.5} />
+      <Check aria-hidden="true" className="pointer-events-none absolute size-3 text-background opacity-0 transition-opacity peer-checked:opacity-100" strokeWidth={2.5} />
     </span>
   );
 }

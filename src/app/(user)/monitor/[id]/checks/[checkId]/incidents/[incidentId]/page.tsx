@@ -1,5 +1,7 @@
 import { IncidentDetails } from './IncidentDetails';
+
 export const instant = false;
+
 export default async function IncidentPage({ params }: {
   params: Promise<{ id: string; checkId: string; incidentId: string }>;
 }) {
