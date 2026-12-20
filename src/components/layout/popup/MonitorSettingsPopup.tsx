@@ -86,19 +86,17 @@ export function MonitorSettingsPopup({
   };
 
   const handleDelete = async () => {
-  setIsDeleting(true);
-  setError('');
-
-  try {
-    await onDelete();
-    onClose();
-  } catch (e) {
-    setIsDeleteOpen(false);
-    setError(errorCatch(e));
-  } finally {
-    setIsDeleting(false);
-  }
-};
+    setIsDeleting(true);
+    setError('');
+    try {
+      await onDelete();
+      onClose();
+    } catch (e) {
+      setIsDeleteOpen(false);
+      setError(errorCatch(e));
+      setIsDeleting(false);
+    }
+  };
 
   return (
     <>
