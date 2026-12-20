@@ -8,21 +8,20 @@ export type CheckFormData = {
   recoveryThreshold: number;
 };
 
-export type CreateCheckRequest = CheckFormData & {
+export type CheckRequest = CheckFormData & {
   method: 'GET' | 'HEAD';
   bodyContains: string | null;
   isEnabled: boolean;
 };
 
-export type Check = {
+export type Check = CheckRequest & {
   id: string;
   monitorId: string;
-  name: string;
-  url: string;
-  isEnabled: boolean;
   status: 'Up' | 'Down' | 'Error' | 'Unknown' | 'Paused';
-  method: 'GET' | 'HEAD';
+  createdAt: string;
   lastCheckedAt: string | null;
+  nextRunAt: string | null;
+  isRunning: boolean;
 };
 
 export type CheckResult = {

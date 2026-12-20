@@ -15,8 +15,8 @@ export function Button({ children, isLoading, variant = 'primary', className, hr
   const styles = cn('py-2 px-5 h-11 font-medium rounded-2xl transition-colors', className,
     variant === 'primary' && ['bg-gpurple text-white', 'hover:bg-[#8380F5]'],
     variant === 'secondary' && ['bg-background text-gpurple'],
-    variant === 'tertiary' && ['bg-background text-gpurple', 'hover:bg-gpurple/10'],
-    variant === 'quaternary' && ['bg-[#fff] text-gpurple border border-2 border-gpurple hover:bg-background/80'],
+    variant === 'tertiary' && ['bg-background text-gpurple border border-gpurple', 'hover:bg-gpurple/10'],
+    variant === 'quaternary' && ['bg-[#fff] text-gpurple border border-2 border-gpurple hover:bg-[#fff]/70'],
   );
   if (href) {
     return (

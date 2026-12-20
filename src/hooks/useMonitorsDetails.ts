@@ -5,9 +5,8 @@ import { checkService } from '@/services/check.services';
 import { monitorService } from '@/services/monitor.services';
 import { Check, CheckResult } from '@/types/check';
 import { Incident } from '@/types/incident.types';
-
 import { Monitor } from '@/types/monitors.types';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 type MonitorDetails = {
   monitor: Monitor;
@@ -19,7 +18,11 @@ type MonitorDetails = {
 export function useMonitorDetails(monitorId: string) {
   const [data, setData] = useState<MonitorDetails | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [refreshKey, setRefreshKey] = useState(0);
 
+  const refetch = useCallback(() => {
+    setRefreshKey((prev) => prev + 1);
+  }, []);
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
@@ -50,7 +53,7 @@ export function useMonitorDetails(monitorId: string) {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [monitorId]);
+  }, [monitorId, refreshKey]);
 
-  return { data, error };
+  return { data, error, refetch };
 }

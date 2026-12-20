@@ -3,12 +3,14 @@
 import { errorCatch } from '@/api/api.helper';
 import Capa from '@/assets/capa.svg';
 import { ResponseChart } from '@/components/layout/content/ResponseChart';
+import { CheckSettingsPopup } from '@/components/layout/popup/CheckSettingsPopup';
 import { Button } from '@/components/ui/button/Button';
 import { Heading } from '@/components/ui/Heading';
 import { Loader } from '@/components/ui/Loading';
 import { notify } from '@/components/ui/toast/notify';
 import { PERIODS, RESULT } from '@/constants/monitor.constants';
 import { useCheckDetails } from '@/hooks/useCheckDetails';
+import { useCheckSettings } from '@/hooks/useCheckSettings';
 import { checkService } from '@/services/check.services';
 import { Period } from '@/types/check';
 import { formatReason } from '@/utils/formatReason';
@@ -22,16 +24,18 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
   const router = useRouter();
   const [period, setPeriod] = useState<Period>({ hours: 24 });
   const [custom, setCustom] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');
   const [busy, setBusy] = useState(false);
   const { data, error, reload } = useCheckDetails(monitorId, checkId, period);
+  const { saveCheck, deleteCheck } = useCheckSettings(data?.check, reload);
 
   if (!data) return error ? <p className="p-10 text-center text-red-500">{error}</p> : <Loader />;
 
   const { monitor, check, last, results, truncated, incidents } = data;
   const canEdit = monitor.role !== 'Viewer';
-
+  const canDelete = canEdit;
   const act = async (action: () => Promise<void>, successMessage?: string) => {
     setBusy(true);
     try {
@@ -101,7 +105,9 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
 
         {canEdit && (
           <div className="hidden md:block">
-            <Button variant="primary">Настройки</Button>
+            <Button variant="primary" onClick={() => setIsSettingsOpen(true)} type="button">
+              Настройки
+            </Button>
           </div>
         )}
       </div>
@@ -179,14 +185,20 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
 
           {canEdit && (
             <div className="mx-auto mt-5 grid w-fit gap-3 md:mx-0 md:flex md:w-auto md:flex-wrap md:gap-5">
-              <Button variant="primary" disabled={busy}
-                onClick={() => act(() => checkService.run(monitorId, checkId), 'Проверка запущена') }>
+              <Button
+                variant="primary"
+                disabled={busy}
+                onClick={() =>
+                  act(() => checkService.run(monitorId, checkId), 'Проверка запущена')
+                }>
                 Запустить вручную
               </Button>
               <Button
                 variant="primary"
                 disabled={busy}
-                onClick={() => act(() => checkService.setState(monitorId, checkId, !check.isEnabled),
+                onClick={() =>
+                  act(
+                    () => checkService.setState(monitorId, checkId, !check.isEnabled),
                     check.isEnabled ? 'Проверка приостановлена' : 'Проверка возобновлена',
                   )
                 }>
@@ -208,8 +220,10 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
                 <p>Обнаружен в {formatTime(i.openedAt)}</p>
                 <p>{formatReason(i.reason)}</p>
                 <div className="mt-3">
-                  <Button variant="primary"
-                    onClick={() => router.push(`/monitors/${monitorId}/checks/${checkId}/incidents/${i.id}`)
+                  <Button
+                    variant="primary"
+                    onClick={() =>
+                      router.push(`/monitors/${monitorId}/checks/${checkId}/incidents/${i.id}`)
                     }>
                     Подробнее
                   </Button>
@@ -253,8 +267,20 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
 
       {canEdit && (
         <div className="mt-8 flex justify-center md:hidden">
-          <Button variant="primary">Настройки</Button>
+          <Button type="button" variant="primary" onClick={() => setIsSettingsOpen(true)}>
+            Настройки
+          </Button>
         </div>
+      )}
+
+      {isSettingsOpen && canEdit && (
+        <CheckSettingsPopup
+          check={check}
+          canDelete={canDelete}
+          onClose={() => setIsSettingsOpen(false)}
+          onSave={saveCheck}
+          onDelete={deleteCheck}
+        />
       )}
     </div>
   );

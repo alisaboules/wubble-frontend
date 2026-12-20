@@ -28,3 +28,22 @@ export const TIMEOUTS = [
 ];
 
 export const THRESHOLDS = Array.from({ length: 10 }, (_, i) => ({ value: i + 1, label: String(i + 1) }));
+
+export const MONITOR_NAME_MAX = 20;
+export const MONITOR_DESCRIPTION_MAX = 150;
+
+export const MONITOR_NAME_RULES = {
+  validate: (value: string) =>
+    value.trim().length > 0 || 'Введите название.',
+  maxLength: {
+    value: MONITOR_NAME_MAX,
+    message: `Максимум ${MONITOR_NAME_MAX} символов.`,
+  },
+};
+
+export const MONITOR_DESCRIPTION_RULES = {
+  maxLength: {
+    value: MONITOR_DESCRIPTION_MAX,
+    message: `Максимум ${MONITOR_DESCRIPTION_MAX} символов.`,
+  },
+};

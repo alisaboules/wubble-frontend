@@ -2,10 +2,15 @@ import ScopeLogo from '@/assets/scopeLogo.svg';
 
 export function Logo() {
   return (
-    <div className="flex items-center drop-shadow-[0_0_25px_#FFFFFF80] gap-2">
+    <div className="flex items-center gap-2 drop-shadow-[0_0_25px_#FFFFFF80]">
       <ScopeLogo className="drop-shadow-[0_0_60px_#FFFFFF80]" />
-      <h1 className="text-gblue [-webkit-text-stroke:0.5px_#122D70] [text-shadow:0_0_50px_#FFFFFF80] text-[36px] font-adam">
-        Wubble
+      <h1 className="grid text-[36px] font-adam">
+        <span aria-hidden className="col-start-1 row-start-1 select-none text-white [-webkit-text-stroke:8px_#fff] [text-shadow:0_0_50px_#FFFFFF80]">
+          Wubble
+        </span>
+        <span className="col-start-1 row-start-1 text-gblue">
+          Wubble
+        </span>
       </h1>
     </div>
   );

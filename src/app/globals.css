@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #fff;
@@ -8,6 +9,8 @@
   --gpurple: #5C58ED;
   --scrollbar: #ccc;
   --border: #B3B3B3;
+  --theme-switcher: #D9D9D9;
+  --delete: #BB0000;
 }
 
 @theme inline {
@@ -17,6 +20,8 @@
   --color-gcyan: var(--gcyan);
   --color-gpurple: var(--gpurple);
   --color-border: var(--border);
+  --color-switcher: var(--theme-switcher);
+  --color-delete: var(--delete);
   --font-roboto: var(--font-roboto-sans);
   --font-notosans: var(--font-noto-sans);
   --font-adam: var(--font-adlam-display);
@@ -31,21 +36,11 @@
     --gpurple: #5C58ED;
     --scrollbar: #ccc;
     --border: #B3B3B3;
+    --theme-switcher: #D9D9D9;
+    --delete: #f82e2e;
 }
 
 body {
-  /* background: radial-gradient(ellipse 40% 50% at 60% 70%, #399FA8 0%, #399FA8 20.4%, #399FA8e4 36.32%, #399FA8a5 52.44%, #399FA85a 67.96%, #399FA81b 80.48%, #399FA800 100%),
-    radial-gradient(ellipse 26% 65% at 20% 35%, #2585C5 0%, #2585C5 20.4%, #2585C5e4 36.32%, #2585C5a5 52.24%, #2585C55a 68.16%, #2585C51b 84.08%, #2585C500 100%),
-    radial-gradient(ellipse 35% 45% at 74% 24.5%, #37349E 0%, #37349E 20.9%, #37349Ee4 36.12%, #37349Ea5 52.34%, #37349E5a 68.56%, #37349E1b 84.08%, #37349E00 100%),
-    #101B3D; */
-  
-   /* background-color: hsl(250, 50%, 98%); 
-    background-image: 
-        radial-gradient(at 15% 20%,  hsl(340, 88%, 80%) 0px, transparent 60%), 
-        radial-gradient(at 85% 15%,  hsl(205, 85%, 76%) 0px, transparent 60%), 
-        radial-gradient(at 50% 55%,  hsl(272, 75%, 84%) 0px, transparent 60%), 
-        radial-gradient(at 10% 85%,  hsl(185, 72%, 74%) 0px, transparent 55%), 
-        radial-gradient(at 88% 80%,  hsl(320, 80%, 82%) 0px, transparent 55%);  */
   position: relative;
   isolation: isolate;
   color: var(--foreground);
@@ -90,18 +85,9 @@ body::before {
     color-mix(in srgb, var(--gpurple) 11%, transparent) 84.08%,
     transparent 100%
   ),
-  /* radial-gradient(ellipse 25% 35% at 74% 24.5%, #9B8CF0 0%, #9B8CF0 20.9%, #9B8CF0e4 36.12%, #9B8CF0a5 52.34%, #9B8CF05a 68.56%, #9B8CF01b 84.08%, #9B8CF000 100%), */
-   var(--background); 
+  var(--background); 
 }
 
-::-webkit-scrollbar {
-    width: 7px;
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--gpurple);
-    border-radius: 10px;
-}
 
 .recaptcha1 {
   @apply mb-3 w-full h-full;
@@ -137,12 +123,6 @@ button {
 @media (max-width: 767px) {
   body::before {
     background:
-      /* radial-gradient(
-        ellipse 75% 40% at 15% 20%,
-        var(--gblue) 0%,
-        color-mix(in srgb, var(--gblue) 50%, transparent) 50%,
-        transparent 100%
-      ), */
       radial-gradient(
         ellipse 90% 35% at 75% 75%,
         var(--gcyan) 0%,
@@ -172,26 +152,37 @@ button {
   }
 }
 
+/* Общие скроллбары */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--gpurple);
+  border-radius: 10px;
+}
+
+/* Внутренние скроллбары */
 .custom-scrollbar {
   overflow-y: auto;
 }
 
-.custom-scrollbar::-webkit-scrollbar {
+.custom-scrollbar::-webkit-scrollbar,
+textarea::-webkit-scrollbar {
   width: 5px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-  margin-block: 8px;
+.custom-scrollbar::-webkit-scrollbar-track,
+textarea::-webkit-scrollbar-track {
+  margin-block: 10px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: var(--gpurple);
+.custom-scrollbar::-webkit-scrollbar-thumb,
+textarea::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  border: 1px solid transparent;
-  background-clip: padding-box;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: var(--gpurple);
 }

@@ -1,4 +1,3 @@
-
 'use client';
 
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
@@ -10,6 +9,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       attribute="class"
       defaultTheme="system"
       enableSystem
+      storageKey="wubble-theme"
       disableTransitionOnChange
     >
       {children}

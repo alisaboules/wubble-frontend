@@ -1,13 +1,20 @@
 import { instance } from '@/api/axios';
-import { Check, CheckResult, CreateCheckRequest } from '@/types/check';
+import { Check, CheckResult, CheckRequest } from '@/types/check';
 import { Page } from '@/types/event.types';
 import { Incident, IncidentResponse } from '@/types/incident.types';
 
 export const checkService = {
-  async create(monitorId: string, body: CreateCheckRequest) {
+  async create(monitorId: string, body: CheckRequest) {
     const { data } = await instance.post(`/api/monitors/${monitorId}/checks`, body);
     return data;
   },
+
+  async update(monitorId: string, checkId: string, body: CheckRequest) {
+    const { data } = await instance.put<Check>(`/api/monitors/${monitorId}/checks/${checkId}`, body);
+    return data;
+  },
+
+  async delete(monitorId: string, checkId: string) {await instance.delete(`/api/monitors/${monitorId}/checks/${checkId}`)},
 
   async getAll(monitorId: string, signal?: AbortSignal) {
     const { data } = await instance.get<Page<Check>>(`/api/monitors/${monitorId}/checks`, {

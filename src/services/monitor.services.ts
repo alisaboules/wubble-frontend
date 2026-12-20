@@ -18,9 +18,18 @@ export const monitorService = {
     return data;
   },
 
+  async update(id: string, body: CreateMonitorRequest) {
+    const { data } = await instance.put<Monitor>(`/api/monitors/${id}`, body);
+    return data;
+  },
+
   async getById(id: string, signal?: AbortSignal) {
     const { data } = await instance.get<Monitor>(`/api/monitors/${id}`, { signal });
     return data;
+  },
+
+  async delete(id: string) {
+    await instance.delete(`/api/monitors/${id}`);
   },
 
   async getOpenIncidents(id: string, signal?: AbortSignal) {
@@ -28,6 +37,16 @@ export const monitorService = {
       params: { isOpen: true, pageSize: 100 },
       signal,
     });
+    return data;
+  },
+
+  async getIncidents(id: string, signal?: AbortSignal) {
+    const { data } = await instance.get<Page<Incident>>(`/api/monitors/${id}/incidents`,
+      {
+        params: { pageSize: 100 },
+        signal,
+      },
+    );
     return data;
   },
 };

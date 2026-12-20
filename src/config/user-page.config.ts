@@ -8,8 +8,14 @@ class UserPage {
     return `/monitor/${monitorId}/checks/create`;
   };
   INCIDENT_DETAILS(monitorId: string, checkId: string, incidentId: string) {
-  return `/monitor/${monitorId}/checks/${checkId}/incidents/${incidentId}`
+    return `/monitor/${monitorId}/checks/${checkId}/incidents/${incidentId}`
   };
+  CHECK_DETAILS(monitorId: string, checkId: string) {
+    return `/monitor/${monitorId}/checks/${checkId}`
+  };
+  MONITOR_DETAILS(monitorId: string) {
+    return `/monitor/${monitorId}`;
+  }
 }
 
 export const USER_PAGE = new UserPage();

@@ -1,9 +1,8 @@
 'use client';
 import { errorCatch } from '@/api/api.helper';
+import { MonitorFormFields } from '@/components/layout/fields/MonitorFormFields';
 import { Button } from '@/components/ui/button/Button';
-import { Field } from '@/components/ui/field/Field';
 import { Heading } from '@/components/ui/Heading';
-import { Textarea } from '@/components/ui/textarea/Textarea';
 import { notify } from '@/components/ui/toast/notify';
 import { monitorService } from '@/services/monitor.services';
 import { MonitorFormData } from '@/types/monitors.types';
@@ -12,13 +11,13 @@ import { useForm } from 'react-hook-form';
 
 export function CreateMonitor() {
   const router = useRouter();
-  const {
-    register,
-    handleSubmit,
-    setError,
-    formState: { errors, isSubmitting },
-  } = useForm<MonitorFormData>({ mode: 'onChange' });
-
+  const {register, handleSubmit, setError, formState: { errors, isSubmitting }} = useForm<MonitorFormData>({
+    mode: 'onChange', 
+    defaultValues: {
+      name: '',
+      description: ''
+    }
+  });
   const onSubmit = async ({ name, description }: MonitorFormData) => {
     try {
       await monitorService.create({
@@ -40,28 +39,7 @@ export function CreateMonitor() {
         <p className="max-w-60 text-border">Настройте мониторинг вашего веб-сервиса</p>
       </div>
       <form onSubmit={handleSubmit(onSubmit)} className="flex w-full flex-col">
-        <Field
-          label="Название"
-          type="text"
-          placeholder="Введите название монитора"
-          registration={register('name', {
-            validate: (v) => v.trim().length > 0 || 'Введите название.',
-            maxLength: { value: 20, message: 'Максимум 20 символов.' },
-          })}
-          error={errors.name?.message}
-        />
-
-        <Textarea
-          label="Описание"
-          placeholder="Введите описание монитора"
-          registration={register('description', {
-            maxLength: {
-              value: 150,
-              message: 'Максимум 150 символов.',
-            },
-          })}
-          error={errors.description?.message}
-        />
+        <MonitorFormFields errors={errors} register={register}/>
 
         <div className="flex flex-col gap-3">
           <Button
@@ -76,7 +54,7 @@ export function CreateMonitor() {
             type="button"
             variant="tertiary"
             onClick={() => router.back()}
-            className="w-full border border-current">
+            className="w-full">
             Отмена
           </Button>
         </div>
