@@ -23,16 +23,13 @@ export function Popup({children, onClose, className, title }: PopupProps) {
     setMounted(true);
   }, []);
   useEffect(() => {
-    if (!mounted) return;
-    const dialog = dialogRef.current;
-    const previousOverflow = document.body.style.overflow;
-    dialog?.showModal();
-    document.body.style.overflow = 'hidden';
-    return () => {
-      dialog?.close();
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [mounted]);
+  if (!mounted) return;
+  const dialog = dialogRef.current;
+  if (dialog && !dialog.open) dialog.showModal();
+  return () => {
+    dialog?.close();
+  };
+}, [mounted]);
   if (!mounted) return null;
   return createPortal(
     <dialog ref={dialogRef} aria-label={title ?? 'Диалог подтверждения'} onCancel={(event) => {
