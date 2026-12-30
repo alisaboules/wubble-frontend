@@ -2,6 +2,7 @@ import { Heading } from '@/components/ui/Heading';
 import { RESULT } from '@/constants/monitor.constants';
 import { formatTime } from '@/utils/formatTime';
 import type { CheckResult } from '@/types/check';
+import { CHECK_HISTORY_LIMIT } from '@/constants/check.constants';
 
 interface CheckHistoryTableProps {
   results: CheckResult[];
@@ -28,7 +29,7 @@ export function CheckHistoryTable({ results }: CheckHistoryTableProps) {
             </tr>
           </thead>
           <tbody className="[&_td]:whitespace-nowrap [&_td]:pt-3 [&_td]:pr-2 [&_td:last-child]:pr-0">
-            {results.slice(0, 10).map((r) => (
+            {results.slice(0, CHECK_HISTORY_LIMIT).map((r) => (
               <tr key={r.id}>
                 <td>{formatTime(r.completedAt)}</td>
                 <td>{RESULT[r.outcome]}</td>

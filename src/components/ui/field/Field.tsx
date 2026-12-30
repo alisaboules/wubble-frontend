@@ -17,7 +17,7 @@ export function Field({error, label, registration, ...props}: Props) {
         {...registration}
         {...props}/>
       </label>
-      {error && <p className="text-red-500 text-sm mt-1">{error}</p>}
+      {error && <p className="text-error text-sm mt-1">{error}</p>}
     </div>
   );
 }

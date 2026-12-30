@@ -16,7 +16,7 @@ export function CheckIncidents({ checkName, incidents, onIncidentClick }: CheckI
       <Heading className="mb-4 px-5 text-foreground md:mb-5 md:px-0">Инциденты</Heading>
       {incidents.length === 0 && <p className="px-5 md:px-0">Открытых инцидентов нет.</p>}
       <div className="space-y-4">
-        {incidents.map((incident) => (
+        {incidents.slice(0, 3).map((incident) => (
           <div key={incident.id} className="rounded-3xl bg-background p-5 shadow-[0_0_15px_0_#00000030]">
             <p className="font-medium">{checkName}</p>
             <p>Обнаружен в {formatTime(incident.openedAt)}</p>

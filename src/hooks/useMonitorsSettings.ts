@@ -4,7 +4,6 @@ import { notify } from '@/components/ui/toast/notify';
 import { USER_PAGE } from '@/config/user-page.config';
 import { monitorService } from '@/services/monitor.services';
 import { Monitor, MonitorFormData } from '@/types/monitors.types';
-import { NotificationSettings } from '@/types/notification.types';
 import { useRouter } from 'next/navigation';
 
 export function useMonitorSettings(monitor: Monitor | undefined, refetch: () => void) {
@@ -28,23 +27,8 @@ export function useMonitorSettings(monitor: Monitor | undefined, refetch: () => 
     router.replace(USER_PAGE.DASHBOARD);
   };
 
-  const saveNotifications = async (settings: NotificationSettings) => {
-  if (!monitor) {
-    throw new Error('Монитор не найден');
-  }
-
-  await monitorService.update(monitor.id, {
-    name: monitor.name,
-    description: monitor.description,
-    emailNotificationsEnabled: settings.enabled,
-  });
-  notify.success('Настройки уведомлений сохранены');
-  refetch();
-};
-
   return {
     saveGeneral,
-    deleteMonitor,
-    saveNotifications
+    deleteMonitor
   };
 }

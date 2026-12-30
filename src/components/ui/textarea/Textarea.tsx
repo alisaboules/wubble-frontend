@@ -27,7 +27,7 @@ export function Textarea({ error, label, registration, ...props }: Props) {
       </label>
 
       {error && (
-        <p className="text-red-500 text-sm mt-1">{error}</p>
+        <p className="text-error text-sm mt-1">{error}</p>
       )}
     </div>
   );

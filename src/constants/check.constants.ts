@@ -2,6 +2,9 @@ import { CheckFormData } from "@/types/check";
 
 export const CHECK_NAME_MAX = 25;
 export const CHECK_URL_MAX = 2048;
+export const CHECK_DEFAULT_PERIOD_HOURS = 24;
+export const CHECK_HISTORY_LIMIT = 10;
+export const CHECK_RESULTS_LIMIT = 1000;
 
 export const CHECK_NAME_RULES = {
   validate: (value: string) =>

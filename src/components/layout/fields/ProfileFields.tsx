@@ -22,8 +22,8 @@ export function ProfileFields({ name, email, isEditing, register, errors }: Prof
           <p className="font-normal text-border">{name}</p>
         </div>
 
-        <div>
-          <h3 className="mt-4 font-medium text-foreground">
+        <div className='my-4'>
+          <h3 className="font-medium text-foreground">
             Почта
           </h3>
           <p className="text-border">{email}</p>

@@ -87,7 +87,7 @@ export function CheckSettingsPopup({
           </div>
 
           {errors.root && (
-            <p role="alert" className="mt-3 text-sm text-red-500">
+            <p role="alert" className="mt-3 text-sm text-error">
               {errors.root.message}
             </p>
           )}

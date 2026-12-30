@@ -11,6 +11,7 @@ import { ProfileSkeleton } from './ProfileSkeleton';
 import { ProfileAvatar } from './profileAvatar';
 import { ProfileFields } from '@/components/layout/fields/ProfileFields';
 import { ThemeSwitcher } from '@/components/ui/theme-switcher/ThemeSwitcher';
+import { TelegramSettings } from '@/components/layout/content/TelegramSettings';
 
 interface ProfileForm {
   name: string;
@@ -65,10 +66,7 @@ export function Profile() {
         <Heading className="md:mb-5 mb-7 text-foreground">Мой профиль</Heading>
         {!isUserLoading && (
           <button type="button" className="mb-7 mt-1" onClick={handleLogout}>
-            <LogOut
-              size={25}
-              className="hover:text-red-700 text-gpurple hover:rotate-15 transform transition-all"
-            />
+            <LogOut size={25} className="hover:text-red-700 text-gpurple hover:rotate-15 transform transition-all" />
           </button>
         )}
       </div>
@@ -92,6 +90,8 @@ export function Profile() {
               register={register}
               errors={errors}
             />
+
+            <TelegramSettings isEditing={isEditing}/>
 
             <div className="mt-4 flex items-center justify-between">
               <span>Тема</span>

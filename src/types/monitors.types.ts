@@ -25,6 +25,6 @@ export type MonitorFormData = {
 export type CreateMonitorRequest = {
   name: string;
   description: string | null;
-  emailNotificationsEnabled: boolean;
+  emailNotificationsEnabled?: boolean;
 };
 

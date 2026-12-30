@@ -13,7 +13,7 @@ export function MyMonitors() {
 
       <div className="flex flex-wrap gap-6 cursor-pointer items-center flex-col md:flex-row">
         {loading && <Loader />}
-        {error && <p className="text-red-500">Не удалось загрузить мониторы</p>}
+        {error && <p className="text-error">Не удалось загрузить мониторы</p>}
 
         {monitors.map((monitor) => (
           <Link

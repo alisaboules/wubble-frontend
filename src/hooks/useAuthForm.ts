@@ -10,6 +10,7 @@ import toast from 'react-hot-toast';
 import { setAuthData } from '@/store/auth.slice';
 import { useAppDispatch } from '@/store';
 import { USER_PAGE } from '@/config/user-page.config';
+import { notify } from '@/components/ui/toast/notify';
 
 export function useAuthForm() {
   const router = useRouter();
@@ -57,7 +58,7 @@ export function useAuthForm() {
   const onSubmit: SubmitHandler<TAuthFormData> = ({ username, email, password }) => {
     const token = recaptchaRef.current?.getValue();
     if (!token) {
-      toast.error('Пройдите проверку recaptcha!', { id: 'recaptcha' });
+      notify.info('Пройдите проверку recaptcha!', { id: 'recaptcha' });
       return;
     }
 

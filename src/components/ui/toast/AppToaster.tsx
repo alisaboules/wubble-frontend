@@ -10,8 +10,8 @@ export function AppToaster() {
       toastOptions={{
         duration: 4000,
         className: '!bg-background !text-foreground !rounded-2xl !px-5 !py-4 !shadow-[0_0_30px_0_#00000026] !max-w-md',
-        success: { icon: <CircleCheck size={32} strokeWidth={1.5} className="text-green-500" /> },
-        error: { icon: <CircleAlert size={32} strokeWidth={1.5} className="text-red-500" /> },
+        success: { icon: <CircleCheck size={32} strokeWidth={1.5} className="text-success" /> },
+        error: { icon: <CircleAlert size={32} strokeWidth={1.5} className="text-error" /> },
       }}>
       {(t) => (
         <ToastBar toast={t} style={{ ...t.style, boxShadow: undefined }}>

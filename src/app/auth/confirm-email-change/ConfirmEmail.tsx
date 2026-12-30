@@ -33,7 +33,7 @@ export function ConfirmEmailChange() {
       <Heading className="mb-5 text-foreground">Смена почты</Heading>
       {status === 'loading' && <p className="text-foreground">Подтверждаем…</p>}
       {status === 'success' && <p className="text-foreground">Почта изменена на {email}.</p>}
-      {status === 'error' && <p className="text-red-500">{message}</p>}
+      {status === 'error' && <p className="text-error">{message}</p>}
       <Link href="/profile" className="mt-6 inline-block text-foreground underline">
         В профиль
       </Link>

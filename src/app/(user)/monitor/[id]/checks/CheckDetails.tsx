@@ -15,6 +15,7 @@ import { useCheckActions } from '@/hooks/useCheckActions';
 import { USER_PAGE } from '@/config/user-page.config';
 import { CheckIncidents } from './CheckIncidents';
 import { CheckHeader } from './CheckHeader';
+import { CHECK_RESULTS_LIMIT } from '@/constants/check.constants';
 
 export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkId: string }) {
   const router = useRouter();
@@ -27,7 +28,7 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
   const openIncident = (incidentId: string) => {
     router.push(USER_PAGE.INCIDENT_DETAILS(monitorId, checkId, incidentId));
   };
-  if (!data) return error ? <p className="p-10 text-center text-red-500">{error}</p> : <Loader />;
+  if (!data) return error ? <p className="p-10 text-center text-error">{error}</p> : <Loader />;
 
   const { monitor, check, last, results, truncated, incidents } = data;
   const canEdit = monitor.role !== 'Viewer';
@@ -44,7 +45,7 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
         onOpenSettings={openSettings}
       />
 
-      {error && <p className="mt-3 px-5 text-sm text-red-500 md:px-0">{error}</p>}
+      {error && <p className="mt-3 px-5 text-sm text-error md:px-0">{error}</p>}
 
       <div className="mt-6 grid grid-cols-1 gap-8 md:gap-10 lg:grid-cols-[2fr_1fr]">
         <div className="min-w-0">
@@ -54,7 +55,7 @@ export function CheckDetails({ monitorId, checkId }: { monitorId: string; checkI
             <ResponseChart results={results} from={data.from} to={data.to} />
             {truncated && (
               <p className="text-sm text-border">
-                Показаны только последние 1000 запусков периода.
+                Показаны только последние {CHECK_RESULTS_LIMIT} запусков периода.
               </p>
             )}
           </div>

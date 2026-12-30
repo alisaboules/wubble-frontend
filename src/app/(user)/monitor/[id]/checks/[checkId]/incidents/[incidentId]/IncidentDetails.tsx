@@ -67,7 +67,7 @@ export function IncidentDetails({ monitorId, checkId, incidentId }: Props) {
     };
   }, [monitorId, checkId, incidentId]);
 
-  if (!data) return error ? <p className="p-10 text-center text-red-500">{error}</p> : <Loader />;
+  if (!data) return error ? <p className="p-10 text-center text-error">{error}</p> : <Loader />;
 
   const { check, incident, results, failureThreshold } = data;
   const rows = [
@@ -90,7 +90,7 @@ export function IncidentDetails({ monitorId, checkId, incidentId }: Props) {
 
       <Heading className="text-foreground px-5 md:px-0">Инцидент - {check.name}</Heading>
       <p className="my-4 px-5 md:px-0">{incident.closedAt ? 'Закрыт' : 'Открыт'}</p>
-      {error && <p className="mb-3 text-sm text-red-500 px-5 md:px-0">{error}</p>}
+      {error && <p className="mb-3 text-sm text-error px-5 md:px-0">{error}</p>}
 
       <dl className="max-w-2xl rounded-3xl bg-background px-8 py-4 shadow-[0_0_15px_0_#00000030] md:px-7 md:py-5">
         {rows.map(([label, value]) => (

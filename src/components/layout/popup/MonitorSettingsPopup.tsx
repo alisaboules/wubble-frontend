@@ -11,7 +11,7 @@ import { useForm } from 'react-hook-form';
 import { Monitor, MonitorFormData } from '@/types/monitors.types';
 import { Check } from '@/types/check';
 import { errorCatch } from '@/api/api.helper';
-import { NotificationSettings } from '@/types/notification.types';
+import { useNotificationSettings } from '@/hooks/useNotificationSettings';
 
 type SettingsTab = 'general' | 'notifications';
 
@@ -21,10 +21,8 @@ interface MonitorSettingsPopupProps {
   canEdit: boolean;
   canDelete: boolean;
   emailConfirmed: boolean;
-  initialNotifications: NotificationSettings;
   onClose: () => void;
   onSaveGeneral: (data: MonitorFormData) => Promise<void>;
-  onSaveNotifications: (data: NotificationSettings) => Promise<void>;
   onDelete: () => Promise<void>;
 }
 
@@ -34,10 +32,8 @@ export function MonitorSettingsPopup({
   canEdit,
   canDelete,
   emailConfirmed,
-  initialNotifications,
   onClose,
   onSaveGeneral,
-  onSaveNotifications,
   onDelete,
 }: MonitorSettingsPopupProps) {
   const [activeTab, setActiveTab] = useState<SettingsTab>(canEdit ? 'general' : 'notifications');
@@ -54,7 +50,14 @@ export function MonitorSettingsPopup({
     },
   });
 
-  const [notifications, setNotifications] = useState(initialNotifications);
+  const {
+    settings: notifications,
+    setSettings: setNotifications,
+    telegramConnected,
+    isLoading: isNotificationsLoading,
+    error: notificationsError,
+    saveNotifications
+  } = useNotificationSettings(monitor.id);
 
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -64,7 +67,6 @@ export function MonitorSettingsPopup({
   const handleSave = async () => {
     setError('');
     setIsSaving(true);
-
     try {
       if (activeTab === 'general' && canEdit) {
         await handleSubmit(async ({ name, description }: MonitorFormData) => {
@@ -75,11 +77,12 @@ export function MonitorSettingsPopup({
           onClose();
         })();
       } else {
-        await onSaveNotifications(notifications);
+        if (!notifications) return;
+        await saveNotifications(notifications);
         onClose();
       }
-    } catch {
-      setError('Не удалось сохранить изменения');
+    } catch (e) {
+      setError(errorCatch(e));
     } finally {
       setIsSaving(false);
     }
@@ -100,62 +103,45 @@ export function MonitorSettingsPopup({
 
   return (
     <>
-      <Popup
-        title="Настройки монитора"
-        onClose={onClose}
-        className="max-w-100 md:max-w-235 min-h-100 md:h-144">
+      <Popup title="Настройки монитора" onClose={onClose} className="max-w-100 md:max-w-235 min-h-100 md:h-144">
         <div className="mb-5 flex shrink-0 gap-6 md:gap-12">
           {canEdit && (
-            <button
-              type="button"
-              onClick={() => setActiveTab('general')}
-              className={cn(
-                'border-b-2 pb-0.5 text-sm md:text-base transition-colors',
-                activeTab === 'general'
-                  ? 'border-gpurple text-foreground'
-                  : 'border-transparent text-border hover:text-foreground',
+            <button  type="button" onClick={() => setActiveTab('general')}
+              className={cn('border-b-2 pb-0.5 text-sm md:text-base transition-colors', activeTab === 'general' ? 'border-gpurple text-foreground' : 'border-transparent text-border hover:text-foreground',
               )}>
               Основные
             </button>
           )}
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('notifications')}
-            className={cn(
-              'border-b-2 pb-0.5 text-sm md:text-base',
-              'transition-colors',
-              activeTab === 'notifications'
-                ? 'border-gpurple text-foreground'
-                : 'border-transparent text-border hover:text-foreground',
-            )}>
+          <button type="button" onClick={() => setActiveTab('notifications')}
+            className={cn('border-b-2 pb-0.5 text-sm md:text-base transition-colors', activeTab === 'notifications' ? 'border-gpurple text-foreground' : 'border-transparent text-border hover:text-foreground' )}>
             Мои уведомления
           </button>
         </div>
-
         <div
-          className="custom-scrollbar min-h-0 flex-1
-          overflow-y-auto px-2 -mx-2 pb-3">
+          className="custom-scrollbar min-h-0 flex-1 overflow-y-auto px-2 -mx-2 pb-3">
           {activeTab === 'general' ? (
             <div className="flex w-full flex-col md:max-w-[52%]">
               <MonitorFormFields register={register} errors={errors} />
             </div>
-          ) : (
+          ) : isNotificationsLoading ? (
+            <p className="text-sm text-border">Загрузка настроек...</p>
+          ) : notificationsError ? (
+            <p className="text-sm text-error">{notificationsError}</p>
+          ) : notifications ? (
             <MonitorNotificationSettings
               value={notifications}
               onChange={setNotifications}
               checks={checks}
               emailConfirmed={emailConfirmed}
+              telegramConnected={telegramConnected}
             />
-          )}
+          ) : null}
         </div>
-
         {error && (
-          <p role="alert" className="mt-3 text-sm text-red-500">
+          <p role="alert" className="mt-3 text-sm text-error">
             {error}
           </p>
         )}
-
         <div
           className="mt-6 flex shrink-0 flex-col
           gap-3 md:flex-row md:items-center md:gap-5">
@@ -167,7 +153,6 @@ export function MonitorSettingsPopup({
               Удалить монитор
             </button>
           )}
-
           <Button
             type="button"
             variant="tertiary"
@@ -175,13 +160,14 @@ export function MonitorSettingsPopup({
             className="order-2 w-full md:ml-auto md:w-auto">
             Отмена
           </Button>
-
           <Button
             type="button"
             variant="primary"
             onClick={handleSave}
             isLoading={isSaving}
-            disabled={isSaving || isDeleting}
+            disabled={ isSaving ||  isDeleting ||
+              (activeTab === 'notifications' && (isNotificationsLoading || !notifications || !!notificationsError))
+            }
             className="order-1 w-full md:order-3 md:w-auto">
             Сохранить изменения
           </Button>

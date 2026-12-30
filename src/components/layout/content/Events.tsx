@@ -4,6 +4,7 @@ import { useEvents } from '@/hooks/useEvents';
 import { timeAgo } from '@/utils/timeago';
 import { Dot } from 'lucide-react';
 import { Loader } from '@/components/ui/Loading';
+import { cn } from '@/utils/cn';
 
 export function Events() {
   const { data, isLoading, isError } = useEvents(1, 10);
@@ -13,7 +14,7 @@ export function Events() {
       <div className="flex flex-col">
         {isLoading && <Loader />}
 
-        {isError && <p className="py-4 text-red-500">Не удалось загрузить события.</p>}
+        {isError && <p className="py-4 text-error">Не удалось загрузить события.</p>}
 
         {!isLoading && !isError && data?.items.length === 0 && (
           <p className="py-4 text-foreground">Пока событий нет.</p>
@@ -24,12 +25,7 @@ export function Events() {
             key={`${event.incidentId}-${event.type}`}
             className="flex cursor-pointer flex-row justify-between items-center gap-2 border-b border-border px-2 py-2 last:border-b-0 hover:rounded-md hover:bg-border/10 md:gap-4 md:px-5">
             <div className="flex min-w-0 flex-1 gap-3 items-center">
-              <Circle
-                className={`h-3 w-3 shrink-0 ${
-                  event.type === 'Up' ? 'text-green-500' : 'text-red-500'
-                }`}
-              />
-
+              <Circle className={cn('h-3 w-3 shrink-0', event.type === 'Up' ? 'text-success' : 'text-error')} />
               <div className="min-w-0 truncate text-foreground md:text-base">
                 <span className="font-medium">{event.type === 'Up' ? 'Успешно' : 'Неуспешно'}</span>
                 <Dot className="inline shrink-0" />

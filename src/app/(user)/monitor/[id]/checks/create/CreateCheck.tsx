@@ -46,7 +46,7 @@ export function CreateCheck({ monitorId }: { monitorId: string }) {
         </div>
 
         {errors.root && (
-          <p className="mt-4 text-center text-sm text-red-500">{errors.root.message}</p>
+          <p className="mt-4 text-center text-sm text-error">{errors.root.message}</p>
         )}
       </form>
     </div>

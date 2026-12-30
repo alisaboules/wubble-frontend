@@ -21,7 +21,7 @@ export function Monitor({ monitorId }: { monitorId: string }) {
   const { user } = useProfile();
   const [isIncidentsPopupOpen, setIsIncidentsPopupOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const { saveGeneral, deleteMonitor, saveNotifications } = useMonitorSettings(
+  const { saveGeneral, deleteMonitor } = useMonitorSettings(
     data?.monitor,
     refetch,
   );
@@ -34,7 +34,7 @@ export function Monitor({ monitorId }: { monitorId: string }) {
   const canDelete = monitor.role === 'Owner';
   return (
     <div className="w-full mx-auto max-w-7xl rounded-3xl bg-background md:px-11 px-8 md:py-7.5 py-6 shadow-[0_0_50px_0_#00000040] md:mb-15 mb-7 mt-10 md:mt-20">
-      {error && <p className="mb-3 text-sm text-red-500">Не удалось обновить данные: {error}</p>}
+      {error && <p className="mb-3 text-sm text-error">Не удалось обновить данные: {error}</p>}
       <div className="flex md:justify-between md:items-center md:flex-row flex-col">
         <Heading className="md:mb-5 mb-2 text-foreground">{monitor.name}</Heading>
         <div className="hidden md:flex gap-4">
@@ -181,16 +181,8 @@ export function Monitor({ monitorId }: { monitorId: string }) {
           canEdit={canEdit}
           canDelete={canDelete}
           emailConfirmed={user?.emailConfirmed || false}
-          initialNotifications={{
-            enabled: monitor.emailNotificationsEnabled,
-            notifyOnFailure: true,
-            notifyOnRecovery: false,
-            checkScope: 'all',
-            selectedCheckIds: [],
-          }}
           onClose={() => setIsSettingsOpen(false)}
           onSaveGeneral={saveGeneral}
-          onSaveNotifications={saveNotifications}
           onDelete={deleteMonitor}
         />
       )}

@@ -1,9 +1,10 @@
 import { useState, type SubmitEventHandler } from 'react';
 import { notify } from '@/components/ui/toast/notify';
 import type { Period } from '@/types/check';
+import { CHECK_DEFAULT_PERIOD_HOURS } from '@/constants/check.constants';
 
 export function useCheckPeriod() {
-  const [period, setPeriod] = useState<Period>({ hours: 24 });
+  const [period, setPeriod] = useState<Period>({ hours: CHECK_DEFAULT_PERIOD_HOURS });
   const [custom, setCustom] = useState(false);
   const [from, setFrom] = useState('');
   const [to, setTo] = useState('');

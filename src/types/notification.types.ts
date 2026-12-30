@@ -1,7 +1,9 @@
 export interface NotificationSettings {
-  enabled: boolean;
-  notifyOnFailure: boolean;
-  notifyOnRecovery: boolean;
-  checkScope: 'all' | 'selected';
-  selectedCheckIds: string[];
+  emailEnabled: boolean;
+  telegramEnabled: boolean;
+  onFailure: boolean;
+  onRecovery: boolean;
+  checkIds: string[] | null;
 }
+
+export type NotificationChannel = 'email' | 'telegram';

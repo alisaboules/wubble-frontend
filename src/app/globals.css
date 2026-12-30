@@ -11,6 +11,8 @@
   --border: #B3B3B3;
   --theme-switcher: #D9D9D9;
   --delete: #BB0000;
+  --success: #00C950;
+  --error: #FB2C36;
 }
 
 @theme inline {
@@ -22,6 +24,8 @@
   --color-border: var(--border);
   --color-switcher: var(--theme-switcher);
   --color-delete: var(--delete);
+  --color-success: var(--success);
+  --color-error: var(--error);
   --font-roboto: var(--font-roboto-sans);
   --font-notosans: var(--font-noto-sans);
   --font-adam: var(--font-adlam-display);
@@ -38,6 +42,8 @@
     --border: #B3B3B3;
     --theme-switcher: #D9D9D9;
     --delete: #f82e2e;
+    --success: #00C950;
+    --error: #FB2C36;
 }
 
 body {
