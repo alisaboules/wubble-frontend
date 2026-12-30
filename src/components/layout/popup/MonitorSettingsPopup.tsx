@@ -106,7 +106,7 @@ export function MonitorSettingsPopup({
       <Popup title="Настройки монитора" onClose={onClose} className="max-w-100 md:max-w-235 min-h-100 md:h-144">
         <div className="mb-5 flex shrink-0 gap-6 md:gap-12">
           {canEdit && (
-            <button  type="button" onClick={() => setActiveTab('general')}
+            <button type="button" onClick={() => setActiveTab('general')}
               className={cn('border-b-2 pb-0.5 text-sm md:text-base transition-colors', activeTab === 'general' ? 'border-gpurple text-foreground' : 'border-transparent text-border hover:text-foreground',
               )}>
               Основные

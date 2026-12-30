@@ -23,7 +23,6 @@ export function CheckTopBar({ monitorId, checkId, isIncidentPage }: Props) {
   useEffect(() => {
     if (!isIncidentPage) return;
     const controller = new AbortController();
-
     checkService
       .getById(monitorId, checkId, controller.signal)
       .then(setCheck)

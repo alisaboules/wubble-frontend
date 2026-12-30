@@ -196,3 +196,55 @@ textarea::-webkit-scrollbar-thumb {
 body:has(dialog[open]) {
   overflow: hidden;
 }
+
+.ai-markdown {
+  @apply text-sm leading-relaxed;
+
+  p {
+    @apply mb-2;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-sm font-semibold mt-3 mb-1.5;
+  }
+
+  ul {
+    @apply list-disc pl-5 my-2;
+  }
+
+  ol {
+    @apply list-decimal pl-5 my-2;
+  }
+
+  li + li {
+    @apply mt-1;
+  }
+
+  table {
+    @apply block max-w-full overflow-x-auto border-collapse my-2 text-xs;
+  }
+
+  th, td {
+    @apply border border-border px-2 py-1 text-start;
+  }
+
+  pre {
+    @apply overflow-x-auto my-2;
+  }
+
+  code {
+    @apply text-xs;
+  }
+
+  blockquote {
+    @apply border-l-2 border-border pl-2 my-2;
+  }
+
+  > :first-child {
+    @apply mt-0;
+  }
+
+  > :last-child {
+    @apply mb-0;
+  }
+}

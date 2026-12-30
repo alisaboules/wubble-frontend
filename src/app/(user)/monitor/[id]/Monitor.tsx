@@ -1,5 +1,6 @@
 'use client';
 
+import { WubbleAiChat } from '@/components/layout/ai/WubbleAiChat';
 import { IncidentCard } from '@/components/layout/content/IncidentCard';
 import { IncidentsPopup } from '@/components/layout/popup/IncidentsPopup';
 import { MonitorSettingsPopup } from '@/components/layout/popup/MonitorSettingsPopup';
@@ -21,10 +22,7 @@ export function Monitor({ monitorId }: { monitorId: string }) {
   const { user } = useProfile();
   const [isIncidentsPopupOpen, setIsIncidentsPopupOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const { saveGeneral, deleteMonitor } = useMonitorSettings(
-    data?.monitor,
-    refetch,
-  );
+  const { saveGeneral, deleteMonitor } = useMonitorSettings(data?.monitor, refetch);
   if (!data) {
     return <Loader />;
   }
@@ -100,14 +98,8 @@ export function Monitor({ monitorId }: { monitorId: string }) {
                         <p>Ещё не запускалась</p>
                       )}
                       {incident && (
-                        <Button
-                          href={USER_PAGE.INCIDENT_DETAILS(
-                            monitorId,
-                            incident.checkId,
-                            incident.id,
-                          )}
-                          variant="secondary"
-                          className="font-normal m-0 p-0 h-auto leading-none">
+                        <Button href={USER_PAGE.INCIDENT_DETAILS( monitorId, incident.checkId, incident.id )}
+                          variant="secondary" className="font-normal m-0 p-0 h-auto leading-none">
                           К инциденту
                         </Button>
                       )}
@@ -120,9 +112,7 @@ export function Monitor({ monitorId }: { monitorId: string }) {
 
           {canEdit && (
             <div className="flex justify-center md:justify-start">
-              <Button
-                href={USER_PAGE.CREATE_CHECK(monitorId)}
-                variant="primary"
+              <Button href={USER_PAGE.CREATE_CHECK(monitorId)} variant="primary"
                 className="mt-5 inline-flex items-center gap-2">
                 <Plus className="size-5" />
                 {checks.length === 0 ? 'Добавить первую проверку' : 'Добавить проверку'}
@@ -134,10 +124,7 @@ export function Monitor({ monitorId }: { monitorId: string }) {
         <section className="min-w-0">
           <div className="flex justify-between items-start">
             <Heading className="mb-5">Инциденты</Heading>
-            <Button
-              type="button"
-              onClick={() => setIsIncidentsPopupOpen(true)}
-              variant="secondary"
+            <Button type="button" onClick={() => setIsIncidentsPopupOpen(true)} variant="secondary"
               className="p-0 pt-2 m-0 h-auto leading-none text-start">
               Подробнее
             </Button>
@@ -146,11 +133,8 @@ export function Monitor({ monitorId }: { monitorId: string }) {
             {openIncidents.length === 0 ? (
               <p className="text-muted-foreground">Открытых инцидентов нет</p>
             ) : (
-              openIncidents.map((incident) => (
-                <IncidentCard
-                  key={incident.id}
-                  incident={incident}
-                  monitorId={monitorId}
+              openIncidents.slice(0, 3).map((incident) => (
+                <IncidentCard key={incident.id} incident={incident} monitorId={monitorId}
                   checkName={checks.find((c) => c.id === incident.checkId)?.name}
                 />
               ))
@@ -167,12 +151,7 @@ export function Monitor({ monitorId }: { monitorId: string }) {
         </div>
       </div>
       {isIncidentsPopupOpen && (
-        <IncidentsPopup
-          monitorId={monitorId}
-          incidents={incidents}
-          checks={checks}
-          onClose={() => setIsIncidentsPopupOpen(false)}
-        />
+        <IncidentsPopup monitorId={monitorId} incidents={incidents} checks={checks} onClose={() => setIsIncidentsPopupOpen(false)} />
       )}
       {isSettingsOpen && (
         <MonitorSettingsPopup
@@ -186,6 +165,7 @@ export function Monitor({ monitorId }: { monitorId: string }) {
           onDelete={deleteMonitor}
         />
       )}
+      <WubbleAiChat key={monitorId} monitorId={monitorId} monitorName={monitor.name} />
     </div>
   );
 }
