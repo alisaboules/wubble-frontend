@@ -1,10 +1,45 @@
 'use client';
 
 import { CircleCheck, CircleAlert, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import toast, { ToastBar, Toaster } from 'react-hot-toast';
 
 export function AppToaster() {
-  return (
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const element = document.createElement('div');
+
+    const moveContainer = () => {
+      const dialogs = document.querySelectorAll<HTMLDialogElement>('dialog:modal');
+      const target = dialogs[dialogs.length - 1] ?? document.body;
+
+      if (element.parentElement !== target) {
+        target.appendChild(element);
+      }
+    };
+    moveContainer();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setContainer(element);
+    const observer = new MutationObserver(moveContainer);
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['open'],
+    });
+
+    return () => {
+      observer.disconnect();
+      element.remove();
+    };
+  }, []);
+
+  if (!container) return null;
+
+  return createPortal(
     <Toaster
       position="top-center"
       toastOptions={{
@@ -14,7 +49,7 @@ export function AppToaster() {
         error: { icon: <CircleAlert size={32} strokeWidth={1.5} className="text-error" /> },
       }}>
       {(t) => (
-        <ToastBar toast={t} style={{ ...t.style, boxShadow: undefined }}>
+        <ToastBar toast={t} style={{ ...t.style, boxShadow: undefined, animation: 'none' }}>
           {({ icon, message }) => (
             <>
               {icon}
@@ -28,6 +63,7 @@ export function AppToaster() {
           )}
         </ToastBar>
       )}
-    </Toaster>
+    </Toaster>,
+    container,
   );
 }

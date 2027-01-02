@@ -6,6 +6,7 @@ import { monitorService } from '@/services/monitor.services';
 import { Check, CheckResult } from '@/types/check';
 import { Incident } from '@/types/incident.types';
 import { Monitor } from '@/types/monitors.types';
+import { isAxiosError } from 'axios';
 import { useCallback, useEffect, useState } from 'react';
 
 type MonitorDetails = {
@@ -44,7 +45,15 @@ export function useMonitorDetails(monitorId: string) {
         setError(null);
       } catch (e) {
         if (signal.aborted) return;
-        setError(errorCatch(e));
+        if (isAxiosError(e) &&
+          (e.response?.status === 403 || e.response?.status === 404) &&
+          e.config?.url === `/api/monitors/${monitorId}`) {
+          setData(null);
+          setError('Монитор не найден или у вас нет доступа.');
+        } else {
+          setError(errorCatch(e));
+        }
+
       }
       if (!signal.aborted) timer = setTimeout(load, 30_000);
     }

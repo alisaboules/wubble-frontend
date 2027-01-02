@@ -23,13 +23,13 @@ export function Popup({children, onClose, className, title }: PopupProps) {
     setMounted(true);
   }, []);
   useEffect(() => {
-  if (!mounted) return;
-  const dialog = dialogRef.current;
-  if (dialog && !dialog.open) dialog.showModal();
-  return () => {
-    dialog?.close();
-  };
-}, [mounted]);
+    if (!mounted) return;
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
+    return () => {
+      dialog?.close();
+    };
+  }, [mounted]);
   if (!mounted) return null;
   return createPortal(
     <dialog ref={dialogRef} aria-label={title ?? 'Диалог подтверждения'} onCancel={(event) => {
@@ -44,12 +44,10 @@ export function Popup({children, onClose, className, title }: PopupProps) {
       className="fixed inset-0 m-auto max-h-none max-w-none h-full w-full bg-transparent p-4 backdrop:bg-black/30 backdrop:backdrop-blur-sm overflow-hidden">
       <div className="pointer-events-none flex min-h-full items-center justify-center">
         <div className={cn('pointer-events-auto relative flex w-full max-h-[90dvh] flex-col rounded-3xl bg-background text-foreground px-6 py-7 md:px-11 md:py-8 shadow-[0_0_50px_0_#00000040]', className)}>
-          <button type="button" onClick={onClose} aria-label="Закрыть" className="absolute right-5 top-5 text-border transition-colors hover:text-foreground">
+          <button type="button" onClick={onClose} className="absolute right-5 top-5 text-border transition-colors hover:text-foreground">
             <X className="size-6" strokeWidth={1.5} />
           </button>
-
-          {title && (<Heading>{title}</Heading>)}
-
+          {title && (<Heading className="pr-7 wrap-break-word">{title}</Heading>)}
           {children}
         </div>
       </div>

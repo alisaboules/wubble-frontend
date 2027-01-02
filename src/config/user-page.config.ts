@@ -19,6 +19,9 @@ class UserPage {
   MONITOR_DETAILS(monitorId: string) {
     return `/monitor/${monitorId}`;
   }
+  INVITE(monitorId: string) {
+    return `/invite/${monitorId}`;
+  }
 }
 
 export const USER_PAGE = new UserPage();

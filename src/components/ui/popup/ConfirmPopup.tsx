@@ -9,9 +9,11 @@ interface ConfirmPopupProps {
   onConfirm: () => void;
   confirmText?: string;
   isLoading?: boolean;
+  loadingText?: string;
+  error?: string;
 }
 
-export function ConfirmPopup({message, onClose, onConfirm, confirmText = 'Удалить', isLoading = false}: ConfirmPopupProps) {
+export function ConfirmPopup({message, onClose, onConfirm, confirmText = 'Удалить', loadingText = 'Удаление…', isLoading = false, error}: ConfirmPopupProps) {
   return (
     <Popup onClose={onClose} className="max-w-85">
       <p className="mb-5 mt-5 text-center text-sm md:text-base">{message}</p>
@@ -20,9 +22,10 @@ export function ConfirmPopup({message, onClose, onConfirm, confirmText = 'Уда
           Отмена
         </Button>
         <button type="button" onClick={onConfirm} disabled={isLoading} className="rounded-xl bg-delete px-4 py-2 text-white transition-colors hover:bg-delete/80 disabled:opacity-50">
-          {isLoading ? 'Удаление…' : confirmText}
+          {isLoading ? loadingText : confirmText}
         </button>
       </div>
+      {error && <p role="alert" className="mt-3 text-center text-sm text-error">{error}</p>}
     </Popup>
   );
 }

@@ -11,6 +11,7 @@ import { setAuthData } from '@/store/auth.slice';
 import { useAppDispatch } from '@/store';
 import { USER_PAGE } from '@/config/user-page.config';
 import { notify } from '@/components/ui/toast/notify';
+import { getInvitationReturnPath, preserveInvitationHash } from '@/utils/invitation';
 
 export function useAuthForm() {
   const router = useRouter();
@@ -34,8 +35,8 @@ export function useAuthForm() {
   });
 
   const handleAuth: SubmitEventHandler<HTMLFormElement> = (event) => {
-  return handleSubmit(onSubmit)(event);
-};
+    return handleSubmit(onSubmit)(event);
+  };
 
   const toggleAuthMode = () => {
     clearErrors();
@@ -62,18 +63,25 @@ export function useAuthForm() {
       return;
     }
 
+    const invitationHash = window.location.hash;
     toast.promise(mutateAsync({ data: { email, password, username }, recaptchaToken: token }), {
       loading: type === 'login' ? 'Входим...' : 'Создаём аккаунт...',
       success: () => {
         startTransition(() => {
           reset();
           if (type === 'login') {
+            const invitationPath = getInvitationReturnPath(invitationHash);
             router.refresh();
-            router.push(USER_PAGE.HOME);
+            if (invitationPath) {
+              router.replace(invitationPath);
+            } else {
+              router.push(USER_PAGE.HOME);
+            }
           } else {
-            router.replace(USER_PAGE.LOGIN);
+            router.replace(preserveInvitationHash(USER_PAGE.LOGIN, invitationHash));
           }
         });
+
         return isLogin ? 'Вы успешно вошли в систему' : 'Аккаунт успешно создан'
       },
       error: (e) => {
